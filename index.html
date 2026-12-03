@@ -1,0 +1,2132 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>INFO STORE — Katalog Smartphone</title>
+<meta name="description" content="Katalog smartphone INFO STORE. Temukan HP baru dan second pilihanmu.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --bg:#0c0e11;
+ --panel:#15191f;
+ --panel2:#1b2028;
+ --line:#2a3039;
+ --text:#f4f6f8;
+ --muted:#9ba4b1;
+ --silver:#c6ccd5;
+ --good:#8fd6ad;
+ --bad:#ff9d9d;
+ --radius:18px;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% -20%,#303843 0,#11151b 42%,var(--bg) 75%);
+ color:var(--text);
+ font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+ min-height:100vh;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.wrap{
+ width:min(1160px,calc(100% - 32px));
+ margin:auto;
+}
+
+/* HEADER */
+
+.top{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:#0d1014ef;
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(18px);
+}
+
+.nav{
+ min-height:64px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:14px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ font-weight:850;
+ letter-spacing:.11em;
+}
+
+.brandword{
+ display:flex;
+ align-items:center;
+ font-size:clamp(21px,3.3vw,27px);
+ font-weight:900;
+ letter-spacing:.035em;
+ color:#f4f5f7;
+ white-space:nowrap;
+}
+
+.power-mark{
+ width:23px;
+ height:23px;
+ margin:0 4px;
+ color:#f20d19;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.power-mark svg{
+ width:100%;
+ height:100%;
+ display:block;
+}
+
+.nav-actions{
+ display:flex;
+ gap:9px;
+ align-items:center;
+}
+
+/* BUTTON */
+
+.btn{
+ border:1px solid #343e4b;
+ background:#202731;
+ color:var(--text);
+ padding:10px 15px;
+ border-radius:10px;
+ font-weight:650;
+ transition:background .2s,border-color .2s;
+}
+
+.btn:hover{border-color:#7c8795}
+
+.btn.primary{
+ background:linear-gradient(135deg,#4b91f0,#246bd0);
+ color:#fff;
+ border:0;
+ box-shadow:0 5px 15px #246bd02b;
+}
+
+.btn.ghost{background:transparent}
+
+.btn.lock-btn{
+ width:40px;
+ height:40px;
+ padding:9px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:#171d26;
+ border:1px solid #394352;
+ color:#c9d5e4;
+}
+
+.lock-btn svg{
+ width:19px;
+ height:19px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+/* HERO */
+
+.hero{
+ padding:35px 0 18px;
+}
+
+.eyebrow{
+ color:#c4ccd6;
+ text-transform:uppercase;
+ letter-spacing:.18em;
+ font-size:10px;
+ font-weight:800;
+}
+
+.hero h1{
+ font-size:clamp(30px,5vw,49px);
+ line-height:1.08;
+ letter-spacing:-.045em;
+ max-width:760px;
+ margin:10px 0;
+}
+
+.hero h1 span{color:#aeb8c5}
+
+.hero p{
+ color:var(--muted);
+ max-width:650px;
+ margin:0;
+ font-size:14px;
+}
+
+.installment-note{
+ display:flex;
+ flex-direction:column;
+ gap:3px;
+ margin-top:15px;
+ padding:10px 0 10px 13px;
+ border:0;
+ border-left:2px solid #438cf0;
+ background:linear-gradient(90deg,#1c2b40aa,transparent);
+ max-width:600px;
+}
+
+.installment-note strong{
+ font-size:13px;
+ color:#f4f6f8;
+}
+
+.installment-note span{
+ font-size:12px;
+ color:#aeb8c5;
+}
+
+/* CATEGORY TABS - TANPA KARTU */
+
+.category-tabs{
+ display:flex;
+ align-items:center;
+ gap:30px;
+ border-bottom:1px solid #303844;
+ margin:18px 0 20px;
+ overflow-x:auto;
+}
+
+.category-tab{
+ position:relative;
+ flex:0 0 auto;
+ border:0;
+ border-radius:0;
+ padding:10px 2px 13px;
+ text-align:center;
+ background:transparent;
+ color:#929ba8;
+ transition:color .2s;
+}
+
+.category-tab:hover{color:#fff}
+
+.category-tab strong{
+ display:block;
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:.07em;
+}
+
+.category-tab small{display:none}
+
+.category-tab.active{color:#fff}
+
+.category-tab.active:after{
+ content:"";
+ position:absolute;
+ bottom:-1px;
+ left:0;
+ right:0;
+ height:2px;
+ background:#68a5ff;
+ border-radius:5px 5px 0 0;
+}
+
+/* FILTER TOOLBAR */
+
+.toolbar{
+ display:grid;
+ grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(130px,.8fr));
+ gap:12px;
+ margin:20px 0 25px;
+ align-items:end;
+}
+
+.filter-field{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ min-width:0;
+}
+
+.filter-field label{
+ color:#aeb7c3;
+ font-size:11px;
+ font-weight:750;
+ letter-spacing:.04em;
+}
+
+.field,.select,.area{
+ width:100%;
+ border:1px solid #303946;
+ background:#151a21;
+ color:var(--text);
+ padding:11px 13px;
+ border-radius:9px;
+ outline:none;
+ box-shadow:inset 0 1px 0 #ffffff08;
+ min-width:0;
+}
+
+.field::placeholder{color:#77818f}
+
+.field:focus,.select:focus,.area:focus{
+ border-color:#8b96a4;
+ box-shadow:0 0 0 2px #438cf022;
+}
+
+/* PRODUCT SECTION */
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:15px;
+ margin:25px 0 15px;
+}
+
+.section-head h2{
+ margin:3px 0 0;
+ font-size:22px;
+ letter-spacing:-.03em;
+}
+
+.muted{color:var(--muted)}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;
+ padding-bottom:60px;
+}
+
+.card{
+ border:1px solid #303844;
+ background:linear-gradient(160deg,#1b222b,#14191f);
+ border-radius:17px;
+ overflow:hidden;
+ transition:transform .22s,border-color .22s,box-shadow .22s;
+ min-width:0;
+ box-shadow:0 10px 28px #00000018;
+}
+
+.card:hover{
+ transform:translateY(-3px);
+ border-color:#536b88;
+ box-shadow:0 16px 34px #00000035;
+}
+
+.photo{
+ height:220px;
+ background:radial-gradient(ellipse at 50% 38%,#303a47 0,#1b222b 62%,#171c23 100%);
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ position:relative;
+}
+
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ padding:13px;
+}
+
+.placeholder{
+ font-size:48px;
+ color:#6e7886;
+}
+
+.pill{
+ position:absolute;
+ top:12px;
+ left:12px;
+ border:1px solid #8998aa55;
+ background:#111821dd;
+ padding:5px 10px;
+ border-radius:99px;
+ font-size:11px;
+ color:#e5e9ee;
+ backdrop-filter:blur(10px);
+}
+
+.cardbody{padding:15px}
+
+.brandline{
+ font-size:11px;
+ letter-spacing:.12em;
+ color:#aeb7c3;
+ text-transform:uppercase;
+}
+
+.card h3{
+ font-size:16px;
+ margin:5px 0 8px;
+ line-height:1.3;
+}
+
+.spec{
+ font-size:12px;
+ color:var(--muted);
+ min-height:20px;
+}
+
+.price{display:none}
+
+.cardfoot{
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+}
+
+.cardfoot .btn{
+ flex:1;
+ padding:9px 8px;
+ font-size:12px;
+}
+
+/* EMPTY & FOOTER */
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:55px 15px;
+ border:1px dashed var(--line);
+ border-radius:16px;
+ color:var(--muted);
+}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:25px 0;
+ color:var(--muted);
+ font-size:13px;
+}
+
+/* MODAL */
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#000b;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+}
+
+.modal.show{display:flex}
+
+.dialog{
+ width:min(680px,100%);
+ max-height:92vh;
+ overflow:auto;
+ background:#151a21;
+ border:1px solid #39414c;
+ border-radius:20px;
+ padding:20px;
+ box-shadow:0 25px 90px #0009;
+}
+
+.dialog h2{margin:0 0 15px}
+.close{float:right}
+
+.detail-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.detail-image{
+ background:#202630;
+ border-radius:14px;
+ min-height:260px;
+ display:grid;
+ place-items:center;
+}
+
+.detail-image img{
+ width:100%;
+ height:100%;
+ max-height:360px;
+ object-fit:contain;
+}
+
+.detail-thumbs{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:10px;
+}
+
+.detail-thumb{
+ width:66px;
+ height:66px;
+ padding:3px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#202630;
+ cursor:pointer;
+}
+
+.detail-thumb.active{
+ border-color:#f20d19;
+ box-shadow:0 0 0 1px #f20d1940;
+}
+
+.detail-thumb img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.detail-copy p{
+ color:var(--muted);
+ white-space:pre-wrap;
+}
+
+.spec-list{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.spec-item{
+ background:#202630;
+ padding:10px;
+ border-radius:10px;
+}
+
+.spec-item small{
+ display:block;
+ color:var(--muted);
+}
+
+/* ADMIN */
+
+.admin-shell{
+ display:none;
+ padding:25px 0 60px;
+}
+
+.admin-shell.show{display:block}
+
+.admin-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:20px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-bottom:20px;
+}
+
+.stat{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:16px;
+ border-radius:15px;
+}
+
+.stat strong{
+ display:block;
+ font-size:25px;
+}
+
+.admin-layout{
+ display:grid;
+ grid-template-columns:1fr 1.5fr;
+ gap:15px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:17px;
+}
+
+.panel h3{margin:0 0 14px}
+
+.formgrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.formrow{margin-bottom:10px}
+
+.formrow label{
+ display:block;
+ font-size:12px;
+ color:var(--muted);
+ margin-bottom:5px;
+}
+
+.formrow.full{grid-column:1/-1}
+
+.area{
+ min-height:90px;
+ resize:vertical;
+}
+
+.hint{
+ font-size:11px;
+ color:var(--muted);
+}
+
+.admin-list{
+ display:grid;
+ gap:9px;
+}
+
+.admin-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#1d232b;
+ border:1px solid var(--line);
+ padding:9px;
+ border-radius:12px;
+}
+
+.admin-thumb{
+ width:54px;
+ height:54px;
+ object-fit:contain;
+ background:#11151a;
+ border-radius:9px;
+}
+
+.admin-item .grow{
+ flex:1;
+ min-width:0;
+}
+
+.admin-item strong{
+ display:block;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.admin-item small{color:var(--muted)}
+
+.mini{
+ padding:7px 10px;
+ font-size:12px;
+}
+
+.danger{color:#ffb0b0}
+
+.notice{
+ padding:11px 13px;
+ border-radius:11px;
+ background:#222a34;
+ color:#d8e0e9;
+ font-size:13px;
+ margin:10px 0;
+}
+
+.notice.error{
+ background:#3a2226;
+ color:#ffc2c2;
+}
+
+.notice.success{
+ background:#1c3428;
+ color:#b7f0cc;
+}
+
+.hidden{display:none!important}
+
+.loading{
+ opacity:.65;
+ pointer-events:none;
+}
+
+.filebox{
+ border:1px dashed #596473;
+ border-radius:12px;
+ padding:13px;
+}
+
+.preview-row{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:8px;
+}
+
+.preview-row img{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+ background:#242b34;
+ border-radius:9px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .toolbar{grid-template-columns:1fr 1fr}
+ .admin-layout{grid-template-columns:1fr}
+}
+
+@media(max-width:560px){
+ .wrap{width:min(100% - 22px,1160px)}
+
+ .nav{min-height:58px}
+
+ .brandword{font-size:20px}
+ .power-mark{width:20px;height:20px}
+
+ .nav-actions .btn{
+  padding:8px 10px;
+  font-size:12px;
+ }
+
+ .lock-btn{
+  width:37px;
+  height:37px;
+ }
+
+ .hero{padding:27px 0 12px}
+
+ .hero h1{
+  font-size:32px;
+  margin:8px 0;
+ }
+
+ .hero p{font-size:13px}
+
+ .installment-note{margin-top:12px}
+
+ .category-tabs{
+  gap:22px;
+  margin:15px 0 16px;
+ }
+
+ .category-tab{padding:9px 1px 12px}
+
+ .category-tab strong{font-size:12px}
+
+ .toolbar{
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:17px 0 22px;
+ }
+
+ .search-field{grid-column:1/-1}
+
+ .field,.select{padding:11px 10px;font-size:13px}
+
+ .section-head{margin-top:22px}
+
+ .section-head h2{font-size:19px}
+
+ .section-head .muted{font-size:12px}
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+ }
+
+ .photo{height:165px}
+
+ .cardbody{padding:10px}
+
+ .card h3{font-size:14px}
+
+ .cardfoot{
+  flex-direction:column;
+  gap:6px;
+ }
+
+ .cardfoot .btn{width:100%}
+
+ .stats{
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+ }
+
+ .stat{padding:10px}
+ .stat strong{font-size:19px}
+ .stat small{font-size:10px}
+
+ .detail-layout{grid-template-columns:1fr}
+ .detail-image{min-height:220px}
+
+ .formgrid{grid-template-columns:1fr}
+ .formrow.full{grid-column:auto}
+
+ .admin-item{gap:8px}
+ .admin-item .btn{padding:7px}
+
+ .admin-top{align-items:flex-start}
+}
+
+@media(max-width:360px){
+ .category-tabs{gap:15px}
+ .category-tab strong{font-size:11px}
+ .toolbar{gap:8px}
+ .photo{height:145px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+ <div class="wrap nav">
+
+  <a class="brand" href="#" onclick="showCatalog();return false" style="color:inherit;text-decoration:none">
+   <span class="brandword">
+    INF<span class="power-mark">
+     <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2.5v14" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M8.2 7.1a13 13 0 1 0 15.6 0" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+     </svg>
+    </span> STORE
+   </span>
+  </a>
+
+  <div class="nav-actions">
+   <button class="btn ghost" onclick="showCatalog()">Katalog</button>
+
+   <button class="btn lock-btn" type="button" onclick="openLogin()" aria-label="Login admin" title="Login admin">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+     <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+     <path d="M12 14v3"></path>
+    </svg>
+   </button>
+  </div>
+
+ </div>
+</header>
+
+<main id="catalogView" class="wrap">
+
+ <section class="hero">
+
+  <div class="eyebrow">INFO STORE • DIGITAL CATALOG</div>
+
+  <h1>
+   HP impian, kini<br>
+   <span>bisa dicicil dengan mudah.</span>
+  </h1>
+
+  <p>
+   Temukan berbagai pilihan smartphone baru dan second di INFO STORE.
+   Tersedia pembayaran cicilan menggunakan Kredivo untuk pelanggan baru
+   maupun pelanggan yang sudah memiliki akun.
+  </p>
+
+  <div class="installment-note">
+   <strong>Cicilan menggunakan Kredivo</strong>
+   <span>Pengguna baru maupun pengguna lama dapat menghubungi kami untuk informasi lebih lanjut.</span>
+  </div>
+
+ </section>
+
+ <!-- KATEGORI -->
+
+ <div class="category-tabs" aria-label="Kategori produk">
+
+  <button class="category-tab active" id="tabAll" onclick="setCategory('')">
+   <strong>SEMUA HP</strong>
+  </button>
+
+  <button class="category-tab" id="tabNew" onclick="setCategory('Baru')">
+   <strong>HP BARU</strong>
+  </button>
+
+  <button class="category-tab" id="tabSecond" onclick="setCategory('Second')">
+   <strong>HP SECOND</strong>
+  </button>
+
+ </div>
+
+ <!-- FILTER PRODUK -->
+
+ <div class="toolbar">
+
+  <div class="filter-field search-field">
+   <label for="search">Cari produk</label>
+   <input
+    id="search"
+    class="field"
+    placeholder="Cari nama HP atau kata kunci..."
+    oninput="renderProducts()"
+   >
+  </div>
+
+  <div class="filter-field">
+   <label for="brandFilter">Merek</label>
+   <select id="brandFilter" class="select" onchange="renderProducts()">
+    <option value="">Semua merek</option>
+   </select>
+  </div>
+
+  <div class="filter-field">
+   <label for="conditionFilter">Kondisi</label>
+   <select id="conditionFilter" class="select" onchange="renderProducts()">
+    <option value="">Semua kondisi</option>
+    <option value="Baru">HP Baru</option>
+    <option value="Second">HP Second</option>
+   </select>
+  </div>
+
+  <div class="filter-field">
+   <label for="sortFilter">Urutkan</label>
+   <select id="sortFilter" class="select" onchange="renderProducts()">
+    <option value="new">Terbaru</option>
+    <option value="az">Nama A–Z</option>
+   </select>
+  </div>
+
+ </div>
+
+ <div class="section-head">
+  <div>
+   <div class="eyebrow">KATALOG PRODUK</div>
+   <h2>Pilihan HP untuk Kamu</h2>
+  </div>
+  <span class="muted" id="countLabel">Memuat produk...</span>
+ </div>
+
+ <div id="productGrid" class="grid">
+  <div class="empty">Menghubungkan katalog...</div>
+ </div>
+
+</main>
+
+<!-- DASHBOARD ADMIN -->
+
+<main id="adminView" class="wrap admin-shell">
+
+ <div class="admin-top">
+  <div>
+   <div class="eyebrow">Private workspace</div>
+   <h1 style="margin:4px 0">Dashboard Admin</h1>
+   <div class="muted" id="adminEmail"></div>
+  </div>
+  <button class="btn" onclick="logout()">Keluar</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small class="muted">Total produk</small>
+   <strong id="statTotal">0</strong>
+  </div>
+
+  <div class="stat">
+   <small class="muted">Tersedia</small>
+   <strong id="statReady">0</strong>
+  </div>
+
+  <div class="stat">
+   <small class="muted">Habis</small>
+   <strong id="statEmpty">0</strong>
+  </div>
+ </div>
+
+ <div class="admin-layout">
+
+  <section class="panel">
+
+   <h3 id="formTitle">Tambah Produk</h3>
+
+   <div id="adminMessage" class="notice hidden"></div>
+
+   <form id="productForm" onsubmit="saveProduct(event)">
+
+    <input type="hidden" id="productId">
+
+    <div class="formgrid">
+
+     <div class="formrow full">
+      <label>Nama produk *</label>
+      <input id="pName" class="field" required maxlength="100" placeholder="Contoh: Samsung Galaxy A17 5G">
+     </div>
+
+     <div class="formrow">
+      <label>Merek *</label>
+      <input id="pBrand" class="field" required placeholder="Samsung / Apple">
+     </div>
+
+     <div class="formrow">
+      <label>Kategori</label>
+      <select id="pCategory" class="select">
+       <option>Android</option>
+       <option>iPhone</option>
+       <option>Tablet</option>
+       <option>Aksesoris</option>
+       <option>Lainnya</option>
+      </select>
+     </div>
+
+     <div class="formrow">
+      <label>Kondisi</label>
+      <select id="pCondition" class="select" required>
+       <option value="Baru">HP Baru</option>
+       <option value="Second">HP Second</option>
+      </select>
+     </div>
+
+     <div class="formrow">
+      <label>RAM</label>
+      <input id="pRam" class="field" placeholder="8 GB">
+     </div>
+
+     <div class="formrow">
+      <label>Memori internal</label>
+      <input id="pStorage" class="field" placeholder="256 GB">
+     </div>
+
+     <div class="formrow">
+      <label>Warna</label>
+      <input id="pColor" class="field" placeholder="Black">
+     </div>
+
+     <div class="formrow">
+      <label>Status</label>
+      <select id="pStatus" class="select">
+       <option value="available">Tersedia</option>
+       <option value="sold">Habis</option>
+      </select>
+     </div>
+
+     <div class="formrow full">
+      <label>Deskripsi</label>
+      <textarea id="pDescription" class="area" placeholder="Deskripsi singkat produk..."></textarea>
+     </div>
+
+     <div class="formrow full">
+      <label>Spesifikasi tambahan</label>
+      <textarea id="pSpecs" class="area" placeholder="Contoh: Layar 6.7 inci&#10;Kamera 50 MP&#10;Baterai 5000 mAh"></textarea>
+     </div>
+
+     <div class="formrow full">
+      <label>Foto produk (maks. 4 foto)</label>
+
+      <div class="filebox">
+       <input id="pPhotos" type="file" accept="image/*" multiple>
+
+       <div class="hint">
+        Otomatis dikonversi ke WebP, sisi terpanjang maksimal 1200 px.
+        Maks. 4 foto, target sekitar 200 KB/foto.
+       </div>
+
+       <div id="photoPreview" class="preview-row"></div>
+       <div id="existingPhotos" class="hint"></div>
+      </div>
+     </div>
+
+    </div>
+
+    <div class="hint" style="margin:8px 0 13px">
+     Saat mengedit, foto lama dipertahankan jika tidak memilih foto baru.
+     Foto lama akan dibersihkan setelah foto pengganti berhasil disimpan.
+    </div>
+
+    <button class="btn primary" id="saveBtn" type="submit" style="width:100%">
+     Simpan Produk
+    </button>
+
+    <button class="btn ghost hidden" id="cancelEdit" type="button" onclick="resetForm()" style="width:100%;margin-top:8px">
+     Batal edit
+    </button>
+
+   </form>
+
+  </section>
+
+  <section class="panel">
+
+   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+    <h3>Kelola Produk</h3>
+    <button class="btn mini" onclick="loadProducts()">Muat ulang</button>
+   </div>
+
+   <div id="adminProductList" class="admin-list">
+    <div class="muted">Memuat...</div>
+   </div>
+
+  </section>
+
+ </div>
+
+</main>
+
+<footer>
+ <div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+  <span>© <span id="year"></span> INFO STORE. Digital Catalog.</span>
+  <span>Smartphone • Style • Technology</span>
+ </div>
+</footer>
+
+<!-- LOGIN ADMIN -->
+
+<div id="loginModal" class="modal">
+
+ <div class="dialog" style="max-width:420px">
+
+  <button class="btn mini close" onclick="closeLogin()">Tutup</button>
+
+  <h2>Login Admin</h2>
+
+  <p class="muted">Masuk menggunakan akun admin INFO STORE.</p>
+
+  <div id="loginMessage" class="notice hidden"></div>
+
+  <form onsubmit="login(event)">
+
+   <div class="formrow">
+    <label>Email admin</label>
+    <input id="loginEmail" class="field" type="email" required autocomplete="username">
+   </div>
+
+   <div class="formrow">
+    <label>Password</label>
+    <input id="loginPassword" class="field" type="password" required autocomplete="current-password">
+   </div>
+
+   <button class="btn primary" style="width:100%">Masuk Dashboard</button>
+
+  </form>
+
+ </div>
+
+</div>
+
+<!-- DETAIL PRODUK -->
+
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()">
+
+ <div class="dialog">
+  <button class="btn mini close" onclick="closeDetail()">Tutup</button>
+  <div id="detailContent"></div>
+ </div>
+
+</div>
+
+<script>
+
+/* ================================
+   KONFIGURASI SUPABASE
+================================ */
+
+const SUPABASE_URL = "https://ppjfsysmnblvqujbxlqo.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_SMzUS9BgFaDtvIcyUiWuFA_YAedFfTs";
+
+const BUCKET = "product-images";
+const WA_NUMBER = "6285923554215";
+const MAX_PHOTOS = 4;
+
+let db = null;
+let products = [];
+let currentUser = null;
+let editingPhotos = [];
+let newPhotoFiles = [];
+let activeCategory = "";
+
+const $ = id => document.getElementById(id);
+
+const money = n =>
+ new Intl.NumberFormat("id-ID",{
+  style:"currency",
+  currency:"IDR",
+  maximumFractionDigits:0
+ }).format(Number(n || 0));
+
+const esc = s =>
+ String(s ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+
+function notice(id,msg,type=""){
+ const el = $(id);
+ el.textContent = msg;
+ el.className = "notice " + type;
+ el.classList.remove("hidden");
+}
+
+function hideNotice(id){
+ $(id).classList.add("hidden");
+}
+
+function configured(){
+ return SUPABASE_URL.startsWith("https://") &&
+ !SUPABASE_ANON_KEY.includes("PASTE_");
+}
+
+/* ================================
+   INISIALISASI
+================================ */
+
+function init(){
+
+ $("year").textContent = new Date().getFullYear();
+
+ if(!configured()){
+  $("productGrid").innerHTML =
+   '<div class="empty">Website belum terhubung ke Supabase. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian konfigurasi index.html, lalu unggah ulang ke GitHub.</div>';
+
+  $("countLabel").textContent = "Belum dikonfigurasi";
+  return;
+ }
+
+ db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+ );
+
+ loadProducts();
+
+ db.auth.getSession().then(({data})=>{
+  if(data.session) checkAdmin(data.session.user);
+ });
+
+ db.auth.onAuthStateChange((_event,session)=>{
+  if(session){
+   checkAdmin(session.user);
+  }else{
+   currentUser = null;
+   showCatalog();
+  }
+ });
+}
+
+/* ================================
+   LOAD PRODUK
+================================ */
+
+async function loadProducts(){
+
+ if(!db) return;
+
+ $("productGrid").innerHTML =
+  '<div class="empty">Memuat katalog...</div>';
+
+ let query = db.from("products").select("*");
+
+ if(!currentUser){
+  query = query.eq("published",true);
+ }
+
+ const {data,error} = await query.order(
+  "created_at",
+  {ascending:false}
+ );
+
+ if(error){
+
+  $("productGrid").innerHTML =
+   '<div class="empty">Katalog belum dapat dimuat. '+
+   esc(error.message)+
+   '</div>';
+
+  if(currentUser){
+   $("adminProductList").innerHTML =
+    '<div class="notice error">Gagal memuat produk: '+
+    esc(error.message)+
+    '</div>';
+  }
+
+  console.error("loadProducts:",error);
+  return;
+ }
+
+ products = data || [];
+
+ populateBrands();
+ renderProducts();
+
+ if(currentUser) renderAdminList();
+}
+
+/* ================================
+   FILTER MEREK
+================================ */
+
+function populateBrands(){
+
+ const sel = $("brandFilter");
+ const old = sel.value;
+
+ const brands = [
+  ...new Set(products.map(p=>p.brand).filter(Boolean))
+ ].sort();
+
+ sel.innerHTML =
+  '<option value="">Semua merek</option>' +
+  brands.map(b=>
+   `<option value="${esc(b)}">${esc(b)}</option>`
+  ).join("");
+
+ sel.value = brands.includes(old) ? old : "";
+}
+
+/* ================================
+   KATEGORI
+================================ */
+
+function setCategory(value){
+
+ activeCategory = value;
+
+ ["tabAll","tabNew","tabSecond"].forEach(id=>{
+  $(id).classList.remove("active");
+ });
+
+ $(
+  value === "Baru"
+   ? "tabNew"
+   : value === "Second"
+    ? "tabSecond"
+    : "tabAll"
+ ).classList.add("active");
+
+ renderProducts();
+}
+
+/* ================================
+   RENDER KATALOG
+================================ */
+
+function renderProducts(){
+
+ const q = $("search").value.trim().toLowerCase();
+ const brand = $("brandFilter").value;
+ const cond = $("conditionFilter").value;
+ const sort = $("sortFilter").value;
+
+ let list = products.filter(p=>
+  (
+   !q ||
+   [p.name,p.brand,p.description,p.category]
+    .join(" ")
+    .toLowerCase()
+    .includes(q)
+  ) &&
+  (!brand || p.brand === brand) &&
+  (!cond || p.condition === cond) &&
+  (!activeCategory || p.condition === activeCategory)
+ );
+
+ if(sort === "az"){
+  list.sort((a,b)=>a.name.localeCompare(b.name));
+ }
+
+ $("countLabel").textContent = `${list.length} produk`;
+
+ $("productGrid").innerHTML = list.length
+  ? list.map(p=>{
+
+   const img = p.photos?.[0];
+
+   return `
+    <article class="card">
+
+     <div class="photo">
+      ${
+       img
+        ? `<img loading="lazy" src="${esc(img)}" alt="${esc(p.name)}">`
+        : '<div class="placeholder">▧</div>'
+      }
+
+      <span class="pill">${esc(p.condition || "Produk")}</span>
+     </div>
+
+     <div class="cardbody">
+
+      <div class="brandline">${esc(p.brand || "INFO STORE")}</div>
+
+      <h3>${esc(p.name)}</h3>
+
+      <div class="spec">
+       ${esc([p.ram,p.storage].filter(Boolean).join(" / ") || p.category || "Smartphone")}
+      </div>
+
+      <div class="cardfoot">
+
+       <button class="btn" onclick="showDetail('${p.id}')">
+        Lihat Detail
+       </button>
+
+       <button class="btn primary" onclick="askWhatsApp('${p.id}')">
+        Tanya Harga
+       </button>
+
+      </div>
+
+     </div>
+    </article>
+   `;
+
+  }).join("")
+  : '<div class="empty">Produk tidak ditemukan. Coba kata kunci atau filter lain.</div>';
+}
+
+/* ================================
+   DETAIL PRODUK
+================================ */
+
+function showDetail(id){
+
+ window.currentDetailProductId = id;
+
+ const p = products.find(x=>String(x.id) === String(id));
+
+ if(!p) return;
+
+ const photos = Array.isArray(p.photos)
+  ? p.photos.filter(Boolean)
+  : [];
+
+ const img = photos[0] || "";
+
+ const specs = [
+  ["Merek",p.brand],
+  ["Kategori",p.category],
+  ["Kondisi",p.condition],
+  ["RAM",p.ram],
+  ["Memori",p.storage],
+  ["Warna",p.color],
+  ["Status",p.status === "sold" ? "Habis" : "Tersedia"]
+ ];
+
+ const thumbs = photos.length > 1
+  ? `
+   <div class="detail-thumbs">
+    ${photos.map((u,i)=>`
+     <button
+      type="button"
+      class="detail-thumb ${i===0?"active":""}"
+      onclick="selectDetailPhoto(${i})"
+      aria-label="Lihat foto ${i+1}"
+     >
+      <img src="${esc(u)}" alt="Foto ${i+1} ${esc(p.name)}">
+     </button>
+    `).join("")}
+   </div>
+  `
+  : "";
+
+ $("detailContent").innerHTML = `
+  <div class="detail-layout">
+
+   <div>
+
+    <div class="detail-image">
+     ${
+      img
+       ? `<img id="detailMainPhoto" src="${esc(img)}" alt="${esc(p.name)}">`
+       : '<span class="placeholder">▧</span>'
+     }
+    </div>
+
+    ${thumbs}
+
+   </div>
+
+   <div class="detail-copy">
+
+    <div class="brandline">
+     ${esc(p.brand || "INFO STORE")} · ${esc(p.condition || "")}
+    </div>
+
+    <h2>${esc(p.name)}</h2>
+
+    <div class="spec-list">
+     ${
+      specs.filter(x=>x[1]).map(x=>`
+       <div class="spec-item">
+        <small>${esc(x[0])}</small>
+        ${esc(x[1])}
+       </div>
+      `).join("")
+     }
+    </div>
+
+    <h3>Deskripsi</h3>
+
+    <p>${esc(p.description || "Hubungi kami untuk informasi produk.")}</p>
+
+    ${
+     p.specifications
+      ? `<h3>Spesifikasi</h3><p>${esc(p.specifications)}</p>`
+      : ""
+    }
+
+    <button
+     class="btn primary"
+     style="width:100%"
+     onclick="askWhatsApp('${esc(String(p.id))}')"
+    >
+     Tanyakan produk via WhatsApp
+    </button>
+
+   </div>
+  </div>
+ `;
+
+ $("detailModal").classList.add("show");
+}
+
+function selectDetailPhoto(index){
+
+ const p = products.find(
+  x=>String(x.id) === String(window.currentDetailProductId)
+ );
+
+ if(!p) return;
+
+ const photos = Array.isArray(p.photos)
+  ? p.photos.filter(Boolean)
+  : [];
+
+ if(!photos[index]) return;
+
+ const main = $("detailMainPhoto");
+
+ if(main) main.src = photos[index];
+
+ document.querySelectorAll(".detail-thumb").forEach((el,i)=>{
+  el.classList.toggle("active",i===index);
+ });
+}
+
+function closeDetail(){
+ $("detailModal").classList.remove("show");
+}
+
+/* ================================
+   WHATSAPP
+================================ */
+
+function askWhatsApp(id){
+
+ const p = products.find(x=>String(x.id) === String(id));
+
+ if(!p) return;
+
+ const msg =
+  `Halo INFO STORE, saya tertarik dengan produk ${p.name} (${p.condition || "-"}).\n\nBoleh minta informasi harga, detail, dan ketersediaannya?`;
+
+ const url =
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+ const waWindow = window.open(url,"_blank");
+
+ if(!waWindow) window.location.href = url;
+}
+
+/* ================================
+   LOGIN ADMIN
+================================ */
+
+function showCatalog(){
+
+ $("catalogView").classList.remove("hidden");
+ $("adminView").classList.remove("show");
+}
+
+function openLogin(){
+
+ if(!db){
+  alert("Hubungkan Supabase terlebih dahulu.");
+  return;
+ }
+
+ $("loginModal").classList.add("show");
+}
+
+function closeLogin(){
+ $("loginModal").classList.remove("show");
+}
+
+async function login(e){
+
+ e.preventDefault();
+
+ hideNotice("loginMessage");
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email:$("loginEmail").value.trim(),
+  password:$("loginPassword").value
+ });
+
+ if(error){
+  notice("loginMessage",error.message,"error");
+  return;
+ }
+
+ closeLogin();
+
+ await checkAdmin(data.user);
+}
+
+async function checkAdmin(user){
+
+ const {data,error} = await db
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(error || !data){
+
+  await db.auth.signOut();
+
+  alert("Akun ini belum terdaftar sebagai admin INFO STORE.");
+  return;
+ }
+
+ currentUser = user;
+
+ $("catalogView").classList.add("hidden");
+ $("adminView").classList.add("show");
+ $("adminEmail").textContent = user.email || "";
+
+ await loadProducts();
+ renderAdminList();
+}
+
+async function logout(){
+
+ await db.auth.signOut();
+
+ currentUser = null;
+
+ showCatalog();
+}
+
+/* ================================
+   DAFTAR ADMIN
+================================ */
+
+function renderAdminList(){
+
+ $("statTotal").textContent = products.length;
+
+ $("statReady").textContent =
+  products.filter(p=>p.status === "available").length;
+
+ $("statEmpty").textContent =
+  products.filter(p=>p.status === "sold").length;
+
+ $("adminProductList").innerHTML = products.length
+  ? products.map(p=>`
+
+   <div class="admin-item">
+
+    ${
+     p.photos?.[0]
+      ? `<img class="admin-thumb" src="${esc(p.photos[0])}" alt="${esc(p.name)}">`
+      : '<div class="admin-thumb"></div>'
+    }
+
+    <div class="grow">
+     <strong>${esc(p.name)}</strong>
+     <small>
+      ${p.condition === "Second" ? "HP Second" : "HP Baru"}
+      ·
+      ${p.status === "sold" ? "Habis" : "Tersedia"}
+     </small>
+    </div>
+
+    <button
+     type="button"
+     class="btn mini"
+     onclick="editProduct('${esc(String(p.id))}')"
+    >
+     Edit
+    </button>
+
+    <button
+     type="button"
+     class="btn mini danger"
+     onclick="deleteProduct('${esc(String(p.id))}')"
+    >
+     Hapus
+    </button>
+
+   </div>
+
+  `).join("")
+  : '<div class="muted">Belum ada produk. Tambahkan produk pertama.</div>';
+}
+
+/* ================================
+   RESET FORM
+================================ */
+
+function resetForm(){
+
+ $("productForm").reset();
+
+ $("productId").value = "";
+
+ editingPhotos = [];
+ newPhotoFiles = [];
+
+ $("photoPreview").innerHTML = "";
+ $("existingPhotos").textContent = "";
+
+ $("formTitle").textContent = "Tambah Produk";
+ $("saveBtn").textContent = "Simpan Produk";
+
+ $("cancelEdit").classList.add("hidden");
+
+ hideNotice("adminMessage");
+}
+
+/* ================================
+   EDIT PRODUK
+================================ */
+
+async function editProduct(id){
+
+ if(!currentUser){
+  alert("Silakan login sebagai admin terlebih dahulu.");
+  return;
+ }
+
+ let p = products.find(x=>String(x.id) === String(id));
+
+ const {data,error} = await db
+  .from("products")
+  .select("*")
+  .eq("id",id)
+  .maybeSingle();
+
+ if(error){
+  alert("Gagal mengambil data produk: " + error.message);
+  console.error(error);
+  return;
+ }
+
+ if(data) p = data;
+
+ if(!p){
+  alert("Produk tidak ditemukan. Muat ulang daftar produk.");
+  return;
+ }
+
+ editingPhotos = Array.isArray(p.photos) ? p.photos : [];
+ newPhotoFiles = [];
+
+ $("productId").value = p.id;
+ $("pName").value = p.name || p.tipe || "";
+ $("pBrand").value = p.brand || "";
+ $("pCategory").value = p.category || "Android";
+ $("pCondition").value = p.condition || "Baru";
+ $("pRam").value = p.ram || "";
+ $("pStorage").value = p.storage || "";
+ $("pColor").value = p.color || "";
+ $("pStatus").value = p.status || "available";
+ $("pDescription").value = p.description || "";
+ $("pSpecs").value = p.specifications || "";
+
+ $("pPhotos").value = "";
+ $("photoPreview").innerHTML = "";
+
+ $("existingPhotos").textContent =
+  `${editingPhotos.length} foto lama akan dipertahankan jika tidak upload foto baru.`;
+
+ $("formTitle").textContent = "Edit Produk";
+ $("saveBtn").textContent = "Simpan Perubahan";
+
+ $("cancelEdit").classList.remove("hidden");
+
+ hideNotice("adminMessage");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================================
+   PILIH FOTO
+================================ */
+
+$("pPhotos").addEventListener("change",async e=>{
+
+ const files = [...e.target.files];
+
+ if(files.length > MAX_PHOTOS){
+  alert("Maksimal 4 foto.");
+  e.target.value = "";
+  return;
+ }
+
+ newPhotoFiles = files;
+
+ $("photoPreview").innerHTML = "";
+
+ for(const f of files){
+
+  try{
+
+   const blob = await compressImage(f);
+   const url = URL.createObjectURL(blob);
+
+   $("photoPreview").insertAdjacentHTML(
+    "beforeend",
+    `<img src="${url}" alt="Preview">`
+   );
+
+  }catch(err){
+   console.error(err);
+  }
+ }
+
+});
+
+/* ================================
+   KOMPRES FOTO
+================================ */
+
+async function compressImage(file){
+
+ if(!file.type.startsWith("image/")){
+  throw new Error("File bukan gambar");
+ }
+
+ const bitmap = await createImageBitmap(file);
+
+ const scale = Math.min(
+  1,
+  1200 / Math.max(bitmap.width,bitmap.height)
+ );
+
+ const canvas = document.createElement("canvas");
+
+ canvas.width = Math.round(bitmap.width * scale);
+ canvas.height = Math.round(bitmap.height * scale);
+
+ canvas.getContext("2d").drawImage(
+  bitmap,
+  0,
+  0,
+  canvas.width,
+  canvas.height
+ );
+
+ let quality = .82;
+
+ let blob = await new Promise(r=>
+  canvas.toBlob(r,"image/webp",quality)
+ );
+
+ while(blob && blob.size > 250*1024 && quality > .48){
+
+  quality -= .08;
+
+  blob = await new Promise(r=>
+   canvas.toBlob(r,"image/webp",quality)
+  );
+ }
+
+ bitmap.close?.();
+
+ return blob;
+}
+
+/* ================================
+   UPLOAD FOTO SUPABASE
+================================ */
+
+async function uploadPhotos(files,productId){
+
+ const urls = [];
+
+ for(let i=0;i<files.length;i++){
+
+  const blob = await compressImage(files[i]);
+
+  const path =
+   `${productId}/${Date.now()}-${i}.webp`;
+
+  const {error} = await db.storage
+   .from(BUCKET)
+   .upload(path,blob,{
+    contentType:"image/webp",
+    upsert:false,
+    cacheControl:"31536000"
+   });
+
+  if(error) throw error;
+
+  const {data} = db.storage
+   .from(BUCKET)
+   .getPublicUrl(path);
+
+  urls.push(data.publicUrl);
+ }
+
+ return urls;
+}
+
+/* ================================
+   HAPUS FOTO SUPABASE
+================================ */
+
+function storagePath(url){
+
+ try{
+
+  return new URL(url)
+   .pathname
+   .split(`/object/public/${BUCKET}/`)[1];
+
+ }catch{
+
+  return null;
+
+ }
+}
+
+async function removePhotos(urls){
+
+ const paths = (urls || [])
+  .map(storagePath)
+  .filter(Boolean);
+
+ if(paths.length){
+
+  const {error} = await db.storage
+   .from(BUCKET)
+   .remove(paths);
+
+  if(error){
+   console.warn("Gagal menghapus foto lama",error);
+  }
+ }
+}
+
+/* ================================
+   SIMPAN PRODUK
+================================ */
+
+async function saveProduct(e){
+
+ e.preventDefault();
+
+ if(!currentUser) return;
+
+ const editingId = $("productId").value;
+
+ const old = editingId
+  ? products.find(p=>String(p.id) === String(editingId))
+  : null;
+
+ const payload = {
+
+  name:$("pName").value.trim(),
+
+  tipe:$("pName").value.trim(),
+
+  brand:$("pBrand").value.trim(),
+
+  category:$("pCategory").value,
+
+  condition:$("pCondition").value,
+
+  price:0,
+
+  ram:$("pRam").value.trim(),
+
+  storage:$("pStorage").value.trim(),
+
+  color:$("pColor").value.trim(),
+
+  status:$("pStatus").value,
+
+  description:$("pDescription").value.trim(),
+
+  specifications:$("pSpecs").value.trim(),
+
+  published:true,
+
+  photos:old?.photos || []
+
+ };
+
+ const btn = $("saveBtn");
+
+ btn.disabled = true;
+ btn.textContent = "Menyimpan...";
+
+ try{
+
+  let productId;
+
+  if(editingId){
+
+   const {data,error} = await db
+    .from("products")
+    .update(payload)
+    .eq("id",editingId)
+    .select("id")
+    .single();
+
+   if(error) throw error;
+
+   productId = data.id;
+
+  }else{
+
+   const {data,error} = await db
+    .from("products")
+    .insert(payload)
+    .select("id")
+    .single();
+
+   if(error) throw error;
+
+   productId = data.id;
+  }
+
+  if(newPhotoFiles.length){
+
+   const uploaded = await uploadPhotos(
+    newPhotoFiles,
+    productId
+   );
+
+   const {error:updateError} = await db
+    .from("products")
+    .update({photos:uploaded})
+    .eq("id",productId);
+
+   if(updateError) throw updateError;
+
+   if(old?.photos?.length){
+    await removePhotos(old.photos);
+   }
+  }
+
+  notice(
+   "adminMessage",
+   "Produk berhasil disimpan.",
+   "success"
+  );
+
+  resetForm();
+
+  await loadProducts();
+  renderAdminList();
+
+ }catch(err){
+
+  notice(
+   "adminMessage",
+   "Gagal menyimpan: " +
+   (err.message || "Periksa koneksi dan kebijakan Supabase."),
+   "error"
+  );
+
+  console.error(err);
+
+ }finally{
+
+  btn.disabled = false;
+
+  btn.textContent = $("productId").value
+   ? "Simpan Perubahan"
+   : "Simpan Produk";
+ }
+}
+
+/* ================================
+   HAPUS PRODUK
+================================ */
+
+async function deleteProduct(id){
+
+ const p = products.find(x=>String(x.id) === String(id));
+
+ if(!p){
+  alert("Produk tidak ditemukan. Muat ulang daftar produk.");
+  return;
+ }
+
+ if(!confirm(`Hapus ${p.name}? Data dan foto produk akan dihapus permanen.`)){
+  return;
+ }
+
+ const {data,error} = await db
+  .from("products")
+  .delete()
+  .eq("id",id)
+  .select("id");
+
+ if(error){
+
+  alert(
+   "Gagal menghapus produk: " +
+   error.message +
+   "\n\nPeriksa kebijakan RLS Supabase untuk operasi DELETE."
+  );
+
+  console.error("deleteProduct:",error);
+  return;
+ }
+
+ if(!data || data.length === 0){
+
+  alert(
+   "Produk tidak terhapus. Supabase tidak mengizinkan operasi DELETE untuk akun ini (periksa policy RLS)."
+  );
+
+  return;
+ }
+
+ await removePhotos(p.photos || []);
+
+ if(String($("productId").value) === String(id)){
+  resetForm();
+ }
+
+ await loadProducts();
+
+ alert("Produk berhasil dihapus.");
+}
+
+/* ================================
+   JALANKAN WEBSITE
+================================ */
+
+init();
+
+</script>
+
+</body>
+</html>
